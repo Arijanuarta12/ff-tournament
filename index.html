@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>FF Tournament — Pendaftaran Squad</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#121e31;--panel2:#1a2940;--gold:#ffc857;--orange:#ff7a30;--text:#f6f7fb;--muted:#aab6c8;--line:#2b3a52}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,#1d3450 0,#0b1220 55%);color:var(--text);min-height:100vh}
+    .wrap{width:min(100% - 28px,760px);margin:auto;padding:24px 0 42px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+    .brand{font-weight:900;letter-spacing:.08em;font-size:13px;color:var(--gold)}
+    .pill{border:1px solid #3a536d;border-radius:999px;padding:7px 11px;font-size:12px;color:#c8f7d5;background:#173328}
+    .hero{position:relative;overflow:hidden;border:1px solid #34445d;border-radius:24px;padding:28px 22px;background:linear-gradient(135deg,#1c3049,#111b2d 70%);box-shadow:0 18px 50px #0005}
+    .hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-60px;background:linear-gradient(135deg,#ffca57aa,#ff743055);filter:blur(2px)}
+    .eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+    h1{font-size:clamp(34px,9vw,58px);line-height:1;margin:12px 0 10px;letter-spacing:-.04em}
+    .hero p{color:#c4cfdd;line-height:1.6;max-width:460px;margin:0}
+    .hero .cta{display:inline-block;margin-top:20px;background:linear-gradient(90deg,var(--gold),#ff9d42);color:#1b2431;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 24px}
+    .stat{background:#111c2d;border:1px solid var(--line);border-radius:16px;padding:15px 12px}
+    .stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+    .stat strong{font-size:16px}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:21px;margin-top:14px}
+    h2{font-size:20px;margin:0 0 15px}
+    .steps{display:grid;gap:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;color:#dce4ef;line-height:1.5}
+    .num{flex:0 0 28px;height:28px;border-radius:9px;background:#293d58;color:var(--gold);display:grid;place-items:center;font-weight:900}
+    label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#dce4ef}
+    input{width:100%;background:#0c1524;color:white;border:1px solid #354660;border-radius:11px;padding:13px 12px;font:inherit;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc85722}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+    .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+    button{width:100%;border:0;border-radius:12px;padding:15px 16px;margin-top:18px;background:linear-gradient(90deg,var(--gold),#ff9742);color:#172131;font-weight:900;font-size:15px;cursor:pointer}
+    button:active{transform:scale(.99)}
+    .rules{color:#c6d0df;line-height:1.7;padding-left:19px;margin:0}
+    footer{text-align:center;color:#8291a7;font-size:12px;padding:24px 8px 0}
+    @media(max-width:520px){.wrap{width:min(100% - 20px,760px);padding-top:16px}.hero{padding:24px 18px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:14px}.grid{grid-template-columns:1fr}section{padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="brand">🔥 FF COMMUNITY</div><div class="pill">● PENDAFTARAN TERBUKA</div></header>
+    <div class="hero">
+      <div class="eyebrow">Turnamen Free Fire</div>
+      <h1>FF<br>TOURNAMENT</h1>
+      <p>Satukan squad terbaikmu, tunjukkan skill, dan rebut gelar juara. Daftarkan tim kamu sekarang!</p>
+      <a class="cta" href="#daftar">DAFTAR SEKARANG ↘</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>MODE</small><strong>Squad · 4 pemain</strong></div>
+      <div class="stat"><small>TOTAL HADIAH</small><strong>Rp100.000</strong></div>
+      <div class="stat"><small>BIAYA DAFTAR</small><strong>Berbayar</strong></div>
+    </div>
+    <section>
+      <h2>📋 Cara Pendaftaran</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><span>Isi data tim dan empat pemain pada formulir di bawah.</span></div>
+        <div class="step"><span class="num">2</span><span>Tekan tombol <b>Kirim Pendaftaran via WhatsApp</b>.</span></div>
+        <div class="step"><span class="num">3</span><span>Pesan WhatsApp akan terbuka. Kirim pesan dan ikuti instruksi admin untuk biaya pendaftaran.</span></div>
+      </div>
+    </section>
+    <section id="daftar">
+      <h2>🏆 Formulir Pendaftaran Squad</h2>
+      <form id="regForm">
+        <label for="team">Nama tim *</label>
+        <input id="team" required maxlength="40" placeholder="Contoh: Rusher Esports">
+        <div class="grid">
+          <div><label for="captain">Nama kapten *</label><input id="captain" required maxlength="40" placeholder="Nama kapten"></div>
+          <div><label for="wa">Nomor WhatsApp kapten *</label><input id="wa" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+        </div>
+        <label for="p1">Pemain 1 (kapten) — Nickname / ID *</label><input id="p1" required placeholder="Nickname dan ID Free Fire">
+        <label for="p2">Pemain 2 — Nickname / ID *</label><input id="p2" required placeholder="Nickname dan ID Free Fire">
+        <label for="p3">Pemain 3 — Nickname / ID *</label><input id="p3" required placeholder="Nickname dan ID Free Fire">
+        <label for="p4">Pemain 4 — Nickname / ID *</label><input id="p4" required placeholder="Nickname dan ID Free Fire">
+        <button type="submit">KIRIM PENDAFTARAN VIA WHATSAPP</button>
+        <p class="hint">Dengan menekan tombol, data di atas akan disusun menjadi pesan WhatsApp ke admin. Pastikan data sudah benar. Biaya pendaftaran dan detail pertandingan dikonfirmasi langsung oleh admin.</p>
+      </form>
+    </section>
+    <section>
+      <h2>📌 Informasi Turnamen</h2>
+      <ul class="rules">
+        <li>Format pertandingan: Squad (4 pemain).</li>
+        <li>Biaya pendaftaran: Berbayar — konfirmasi nominal ke admin.</li>
+        <li>Total hadiah: Rp100.000.</li>
+        <li>Jadwal, room ID, password, dan peraturan akan diinformasikan oleh admin.</li>
+      </ul>
+    </section>
+    <footer>FF Tournament · Main sportif, respect semua pemain. <br>Website pendaftaran komunitas.</footer>
+  </main>
+  <script>
+    const adminNumber = "6285363319408";
+    document.getElementById("regForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const v = id => document.getElementById(id).value.trim();
+      const message = [
+        "Halo Admin FF Tournament! Saya ingin mendaftarkan squad.",
+        "",
+        "Nama Tim: " + v("team"),
+        "Nama Kapten: " + v("captain"),
+        "WhatsApp Kapten: " + v("wa"),
+        "",
+        "Pemain 1 (Kapten): " + v("p1"),
+        "Pemain 2: " + v("p2"),
+        "Pemain 3: " + v("p3"),
+        "Pemain 4: " + v("p4"),
+        "",
+        "Mohon info biaya pendaftaran dan langkah selanjutnya. Terima kasih!"
+      ].join("\n");
+      window.open("https://wa.me/" + adminNumber + "?text=" + encodeURIComponent(message), "_blank");
+    });
+  </script>
+</body>
+</html>
