@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>FF Tournament — Pendaftaran Squad</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Scrollbar tema dark esports */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1220; }
+    ::-webkit-scrollbar-thumb { background: #2b3a52; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f5578; }
+
+    /* Mencegah seleksi teks saat logo diketuk cepat atau ditekan tahan */
+    .secret-brand-lock {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-[#0b1220] text-[#f6f7fb] font-sans min-h-screen antialiased selection:bg-[#ffc857] selection:text-[#0b1220]" style="background-image: radial-gradient(ellipse at top, #1d3450 0%, #0b1220 55%); background-repeat: no-repeat;">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HALAMAN PUBLIK PLAYER (100% BERSIH DARI ELEMEN ADMIN)         -->
+  <!-- ===================================================================== -->
+  <div id="playerView" class="w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-14">
+
+    <!-- Header Publik: Hanya Logo Brand & Badge Status Pendaftaran -->
+    <header class="flex items-center justify-between gap-2 mb-6">
+      <div id="secretBrandTrigger" class="secret-brand-lock select-none font-black tracking-[0.08em] text-xs sm:text-sm text-[#ffc857] flex items-center gap-1.5 cursor-default py-1">
+        <span>🔥 FF COMMUNITY</span>
+      </div>
+
+      <!-- Badge Status Pendaftaran Dinamis -->
+      <div id="publicRegStatusBadge" class="border border-[#3a536d] rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#c8f7d5] bg-[#173328] shadow-sm flex items-center gap-1.5">
+        <span id="publicRegStatusText">● PENDAFTARAN TERBUKA</span>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden border border-[#34445d] rounded-3xl p-6 sm:p-8 shadow-[0_18px_50px_rgba(0,0,0,0.35)]" style="background: linear-gradient(135deg, #1c3049, #111b2d 70%);">
+      <div class="pointer-events-none absolute -right-14 -top-14 w-48 h-48 rounded-full blur-[2px] opacity-80" style="background: linear-gradient(135deg, #ffca57aa, #ff743055);"></div>
+
+      <div class="relative z-10">
+        <div class="text-[#ffc857] font-extrabold uppercase tracking-[0.16em] text-[11px]">
+          Turnamen Free Fire
+        </div>
+        <h1 id="publicTournamentTitle" class="text-4xl sm:text-6xl font-black leading-[0.98] tracking-tight my-3 text-white uppercase">
+          FF<br>TOURNAMENT
+        </h1>
+        <p class="text-[#c4cfdd] text-sm sm:text-base leading-relaxed max-w-[460px]">
+          Satukan squad terbaikmu, tunjukkan skill, dan rebut gelar juara. Daftarkan tim kamu sekarang!
+        </p>
+        <a href="#daftar" class="inline-flex items-center justify-center mt-5 px-5 py-3.5 rounded-xl font-black text-sm text-[#1b2431] shadow-lg transition-transform duration-150 hover:brightness-105 active:scale-[0.98]" style="background: linear-gradient(90deg, #ffc857, #ff9d42);">
+          DAFTAR SEKARANG ↘
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 Kartu Statistik -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-3.5 mb-6">
+      <div class="bg-[#111c2d] border border-[#2b3a52] rounded-2xl p-3 sm:p-4">
+        <small class="block text-[#aab6c8] text-[10px] sm:text-[11px] font-semibold tracking-wider mb-1">MODE</small>
+        <strong class="text-xs sm:text-base font-extrabold text-white block leading-snug">Squad · 4 pemain</strong>
+      </div>
+      <div class="bg-[#111c2d] border border-[#2b3a52] rounded-2xl p-3 sm:p-4">
+        <small class="block text-[#aab6c8] text-[10px] sm:text-[11px] font-semibold tracking-wider mb-1">TOTAL HADIAH</small>
+        <strong id="publicPrizePool" class="text-xs sm:text-base font-extrabold text-[#ffc857] block leading-snug">Rp80.000</strong>
+      </div>
+      <div class="bg-[#111c2d] border border-[#2b3a52] rounded-2xl p-3 sm:p-4">
+        <small class="block text-[#aab6c8] text-[10px] sm:text-[11px] font-semibold tracking-wider mb-1">BIAYA DAFTAR</small>
+        <strong id="publicEntryFee" class="text-xs sm:text-base font-extrabold text-white block leading-snug">Berbayar</strong>
+      </div>
+    </div>
+
+    <!-- Bagian Cara Pendaftaran (3 Langkah) -->
+    <section class="bg-[#121e31] border border-[#2b3a52] rounded-[20px] p-5 sm:p-6 mt-4 shadow-md">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-4 flex items-center gap-2">
+        <span>📋</span>
+        <span>Cara Pendaftaran</span>
+      </h2>
+      <div class="grid gap-3.5">
+        <div class="flex items-start gap-3 text-sm sm:text-[15px] text-[#dce4ef] leading-relaxed">
+          <span class="flex-none w-7 h-7 rounded-lg bg-[#293d58] text-[#ffc857] grid place-items-center font-black text-sm">1</span>
+          <span>Isi data tim dan empat pemain pada formulir di bawah.</span>
+        </div>
+        <div class="flex items-start gap-3 text-sm sm:text-[15px] text-[#dce4ef] leading-relaxed">
+          <span class="flex-none w-7 h-7 rounded-lg bg-[#293d58] text-[#ffc857] grid place-items-center font-black text-sm">2</span>
+          <span>Tekan tombol <strong class="text-white font-bold">Kirim Pendaftaran via WhatsApp</strong>. Data tim otomatis tercatat di sistem panitia.</span>
+        </div>
+        <div class="flex items-start gap-3 text-sm sm:text-[15px] text-[#dce4ef] leading-relaxed">
+          <span class="flex-none w-7 h-7 rounded-lg bg-[#293d58] text-[#ffc857] grid place-items-center font-black text-sm">3</span>
+          <span>Pesan WhatsApp akan terbuka. Kirim pesan dan ikuti instruksi admin untuk biaya pendaftaran.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Formulir Pendaftaran Squad -->
+    <section id="daftar" class="bg-[#121e31] border border-[#2b3a52] rounded-[20px] p-5 sm:p-6 mt-4 shadow-md scroll-mt-4">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-4 flex items-center gap-2">
+        <span>🏆</span>
+        <span>Formulir Pendaftaran Squad</span>
+      </h2>
+
+      <!-- Pesan Saat Pendaftaran Ditutup Admin -->
+      <div id="closedRegBanner" class="hidden bg-[#2d161c] border border-[#7f1d1d] rounded-2xl p-6 text-center space-y-2">
+        <div class="text-3xl">🔒</div>
+        <h3 class="text-base sm:text-lg font-extrabold text-[#fca5a5]">Pendaftaran Sudah Ditutup</h3>
+        <p class="text-xs sm:text-sm text-[#e2e8f0] max-w-md mx-auto leading-relaxed">
+          Mohon maaf, slot turnamen sudah penuh atau pendaftaran telah ditutup oleh panitia. Silakan hubungi panitia untuk info turnamen berikutnya.
+        </p>
+      </div>
+
+      <!-- Form Pendaftaran -->
+      <form id="regForm" class="space-y-3.5">
+        <div>
+          <label for="team" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+            Nama tim <span class="text-[#ff7a30]">*</span>
+          </label>
+          <input id="team" type="text" required maxlength="40" placeholder="Contoh: Rusher Esports"
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="captain" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+              Nama kapten <span class="text-[#ff7a30]">*</span>
+            </label>
+            <input id="captain" type="text" required maxlength="40" placeholder="Nama kapten"
+              class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+          </div>
+          <div>
+            <label for="wa" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+              Nomor WhatsApp kapten <span class="text-[#ff7a30]">*</span>
+            </label>
+            <input id="wa" type="tel" required inputmode="tel" placeholder="08xxxxxxxxxx"
+              class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+          </div>
+        </div>
+
+        <div>
+          <label for="p1" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+            Pemain 1 (kapten) — Nickname / ID <span class="text-[#ff7a30]">*</span>
+          </label>
+          <input id="p1" type="text" required placeholder="Nickname dan ID Free Fire"
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+        </div>
+
+        <div>
+          <label for="p2" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+            Pemain 2 — Nickname / ID <span class="text-[#ff7a30]">*</span>
+          </label>
+          <input id="p2" type="text" required placeholder="Nickname dan ID Free Fire"
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+        </div>
+
+        <div>
+          <label for="p3" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+            Pemain 3 — Nickname / ID <span class="text-[#ff7a30]">*</span>
+          </label>
+          <input id="p3" type="text" required placeholder="Nickname dan ID Free Fire"
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+        </div>
+
+        <div>
+          <label for="p4" class="block text-xs sm:text-[13px] font-bold mb-1.5 text-[#dce4ef]">
+            Pemain 4 — Nickname / ID <span class="text-[#ff7a30]">*</span>
+          </label>
+          <input id="p4" type="text" required placeholder="Nickname dan ID Free Fire"
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none transition focus:border-[#ffc857] focus:ring-4 focus:ring-[#ffc857]/15">
+        </div>
+
+        <div class="pt-1.5">
+          <button id="submitRegBtn" type="submit"
+            class="w-full rounded-xl py-4 px-4 font-black text-sm sm:text-[15px] text-[#172131] shadow-lg transition-all duration-150 hover:brightness-105 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+            style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+            <span>KIRIM PENDAFTARAN VIA WHATSAPP</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-[#aab6c8] leading-relaxed">
+          Dengan menekan tombol, data di atas akan otomatis tercatat dan disusun menjadi pesan WhatsApp ke panitia. Pastikan data sudah benar.
+        </p>
+      </form>
+
+      <!-- Notifikasi Sukses & Tombol Salin Cadangan Pesan Pendaftaran -->
+      <div id="confirmBox" class="hidden mt-5 bg-[#0c1524] border border-[#3a536d] rounded-2xl p-4 sm:p-5 transition-all">
+        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4ade80] mb-1">
+          <span>✅</span>
+          <span>PENDAFTARAN BERHASIL TERSIMPAN!</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[#dce4ef] leading-relaxed">
+          Data squad kamu sudah tercatat dengan status <strong>Pending</strong>. Jika WhatsApp tidak terbuka otomatis, gunakan tombol di bawah ini:
+        </p>
+
+        <pre id="messagePreview" class="mt-3 p-3 rounded-xl bg-[#121e31] border border-[#2b3a52] text-xs text-[#c4cfdd] whitespace-pre-wrap font-sans leading-relaxed overflow-x-auto"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5">
+          <a id="directWaLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#173328] hover:bg-[#1f4436] border border-[#3a536d] text-[#c8f7d5] font-bold text-xs sm:text-sm transition">
+            <span>💬</span>
+            <span>Buka WhatsApp</span>
+          </a>
+          <button id="copyRegMsgBtn" type="button"
+            class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1a2940] hover:bg-[#243754] border border-[#354660] text-[#ffc857] font-bold text-xs sm:text-sm transition cursor-pointer">
+            <span>📋</span>
+            <span>Salin Pesan Pendaftaran</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Informasi Turnamen -->
+    <section class="bg-[#121e31] border border-[#2b3a52] rounded-[20px] p-5 sm:p-6 mt-4 shadow-md">
+      <h2 class="text-lg sm:text-xl font-extrabold mb-3.5 flex items-center gap-2">
+        <span>📌</span>
+        <span>Informasi Turnamen</span>
+      </h2>
+      <ul id="publicRulesList" class="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px] text-[#c6d0df] leading-relaxed marker:text-[#ffc857]">
+        <li>Format pertandingan: Squad (4 pemain).</li>
+        <li>Biaya pendaftaran: Berbayar — konfirmasi nominal ke admin.</li>
+        <li>Total hadiah: Rp80.000.</li>
+        <li>Jadwal, room ID, password, dan peraturan akan diinformasikan oleh admin.</li>
+      </ul>
+    </section>
+
+    <!-- Footer Bersih -->
+    <footer class="text-center text-[#8291a7] text-xs pt-6 px-2 leading-relaxed">
+      FF Tournament · Main sportif, respect semua pemain.<br>Website pendaftaran komunitas.
+    </footer>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MODAL GERBANG RAHASIA ADMIN (4 PEMICU AKSES)                  -->
+  <!-- ===================================================================== -->
+  <div id="adminGateModal" class="hidden fixed inset-0 z-50 bg-[#060a12]/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#121e31] border border-[#34445d] rounded-3xl p-6 sm:p-7 shadow-2xl relative">
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1a2940] border border-[#2b3a52] text-[#ffc857] text-[11px] font-extrabold tracking-wider uppercase mb-3">
+        <span>🛡️</span>
+        <span>Akses Khusus Panitia</span>
+      </div>
+
+      <!-- Pesan Error Gate -->
+      <div id="gateErrorBox" class="hidden mb-4 p-3 rounded-xl bg-[#2d161c] border border-[#991b1b] text-xs font-semibold text-[#fca5a5]"></div>
+
+      <!-- FORM A: BUAT PASSWORD ADMIN BARU (MINIMAL 6 KARAKTER) -->
+      <form id="createAdminPassForm" class="hidden space-y-3.5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Buat Password Admin Baru</h2>
+          <p class="text-xs text-[#aab6c8] mt-1 leading-relaxed">
+            Belum ada password admin tersimpan. Buat password pribadi Anda (minimal 6 karakter) untuk mengamankan panel pengelola turnamen.
+          </p>
+        </div>
+
+        <div>
+          <label for="setupNewPass" class="block text-xs font-bold text-[#dce4ef] mb-1">
+            Password Admin (Minimal 6 karakter)
+          </label>
+          <input id="setupNewPass" type="password" required minlength="6" maxlength="40" placeholder="Minimal 6 karakter..."
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div>
+          <label for="setupConfirmPass" class="block text-xs font-bold text-[#dce4ef] mb-1">
+            Konfirmasi Password
+          </label>
+          <input id="setupConfirmPass" type="password" required minlength="6" maxlength="40" placeholder="Ulangi password baru..."
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-xl py-3.5 px-4 font-black text-xs sm:text-sm text-[#172131] shadow-lg transition hover:brightness-105 cursor-pointer"
+          style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+          SIMPAN PASSWORD & MASUK ADMIN
+        </button>
+
+        <button type="button" class="back-to-player-gate-btn w-full py-2.5 rounded-xl bg-[#1a2940] hover:bg-[#243857] text-[#aab6c8] hover:text-white font-bold text-xs transition cursor-pointer">
+          ← Kembali ke Halaman Player
+        </button>
+      </form>
+
+      <!-- FORM B: LOGIN PASSWORD ADMIN -->
+      <form id="loginAdminPassForm" class="hidden space-y-3.5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Login Admin Panel</h2>
+          <p class="text-xs text-[#aab6c8] mt-1 leading-relaxed">
+            Masukkan password admin untuk membuka pengelola squad, poin match, dan podium juara.
+          </p>
+        </div>
+
+        <div>
+          <label for="loginPassInput" class="block text-xs font-bold text-[#dce4ef] mb-1">
+            Password Admin
+          </label>
+          <input id="loginPassInput" type="password" required placeholder="Masukkan password admin..."
+            class="w-full bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-3 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-xl py-3.5 px-4 font-black text-xs sm:text-sm text-[#172131] shadow-lg transition hover:brightness-105 cursor-pointer"
+          style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+          MASUK KE DASHBOARD ADMIN
+        </button>
+
+        <button type="button" class="back-to-player-gate-btn w-full py-2.5 rounded-xl bg-[#1a2940] hover:bg-[#243857] text-[#aab6c8] hover:text-white font-bold text-xs transition cursor-pointer">
+          ← Kembali ke Halaman Player
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: DASHBOARD ADMIN 4 TAB (HANYA MUNCUL SETELAH LOGIN ADMIN)      -->
+  <!-- ===================================================================== -->
+  <div id="adminDashboardView" class="hidden min-h-screen pb-14">
+
+    <!-- Header Admin dengan 4 Tombol Cepat -->
+    <header class="sticky top-0 z-30 bg-[#0b1220]/95 backdrop-blur-md border-b border-[#2b3a52]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ffc857] to-[#ff7a30] text-[#0b1220] font-black grid place-items-center text-base shadow">
+            🔥
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-black tracking-wide text-white flex items-center gap-2">
+              <span>FF TOURNAMENT — ADMIN PANEL</span>
+            </div>
+            <p class="text-[11px] text-[#aab6c8]">Pengelola Squad, Poin & Klasemen, Juara (1–4), dan Pengaturan</p>
+          </div>
+        </div>
+
+        <!-- 4 Tombol Header Admin -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyPlayerLinkBtn" type="button"
+            class="px-3 py-2 rounded-xl bg-[#173328] hover:bg-[#1f4436] border border-[#3a536d] text-xs font-bold text-[#c8f7d5] transition cursor-pointer">
+            🔗 Salin Link Player
+          </button>
+          <button id="copyAdminLinkBtn" type="button"
+            class="px-3 py-2 rounded-xl bg-[#1a2940] hover:bg-[#253a59] border border-[#354660] text-xs font-bold text-[#ffc857] transition cursor-pointer">
+            🔑 Salin Link Admin (#admin)
+          </button>
+          <button id="viewPlayerPageBtn" type="button"
+            class="px-3 py-2 rounded-xl bg-[#121e31] hover:bg-[#1a2940] border border-[#2b3a52] text-xs font-bold text-[#dce4ef] transition cursor-pointer">
+            👁️ Mode Player
+          </button>
+          <button id="logoutAdminBtn" type="button"
+            class="px-3 py-2 rounded-xl bg-[#2d161c] hover:bg-[#3f1d26] border border-[#7f1d1d] text-xs font-bold text-[#fca5a5] transition cursor-pointer">
+            🔒 Kunci / Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi 4 Tab -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 overflow-x-auto">
+        <nav class="flex items-center gap-1.5 pb-2.5 min-w-max">
+          <button data-tab="squads" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#ffc857] text-[#0b1220]">
+            👥 Pengelola Squad
+          </button>
+          <button data-tab="points" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#121e31] text-[#aab6c8] hover:text-white border border-[#2b3a52]">
+            🎯 Pengelola Poin & Klasemen
+          </button>
+          <button data-tab="winners" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#121e31] text-[#aab6c8] hover:text-white border border-[#2b3a52]">
+            🏆 Juara & Podium (1–4)
+          </button>
+          <button data-tab="settings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#121e31] text-[#aab6c8] hover:text-white border border-[#2b3a52]">
+            ⚙️ Pengaturan & Keamanan
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Konten Utama Dashboard Admin -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: PENGELOLA SQUAD                                          -->
+      <!-- =============================================================== -->
+      <div id="tab-squads" class="admin-tab-panel space-y-5">
+
+        <!-- Ringkasan Jumlah Tim (Total Squad, Lunas, Pending, DQ) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-[#aab6c8] uppercase tracking-wider">Total Squad</span>
+            <div id="statTotalSquads" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-[#aab6c8] uppercase tracking-wider">Lunas</span>
+            <div id="statLunasSquads" class="text-2xl sm:text-3xl font-black text-[#4ade80] mt-1">0</div>
+          </div>
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-[#aab6c8] uppercase tracking-wider">Pending</span>
+            <div id="statPendingSquads" class="text-2xl sm:text-3xl font-black text-[#ffc857] mt-1">0</div>
+          </div>
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4">
+            <span class="text-[11px] font-bold text-[#aab6c8] uppercase tracking-wider">DQ</span>
+            <div id="statDqSquads" class="text-2xl sm:text-3xl font-black text-[#f87171] mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Bar Pencarian, Filter Status & Tombol + Tambah Squad Manual -->
+        <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <input id="squadSearchInput" type="text" placeholder="🔍 Cari nama tim, kapten, atau nickname/ID..."
+              class="flex-1 bg-[#0c1524] text-white placeholder-[#64748b] border border-[#354660] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#ffc857]">
+            <select id="squadStatusFilter"
+              class="bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#ffc857]">
+              <option value="ALL">Semua Status</option>
+              <option value="lunas">✅ Lunas</option>
+              <option value="pending">⏳ Pending</option>
+              <option value="dq">❌ DQ</option>
+            </select>
+          </div>
+
+          <button id="openAddSquadModalBtn" type="button"
+            class="px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm text-[#0b1220] shadow transition hover:brightness-105 cursor-pointer whitespace-nowrap"
+            style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+            + Tambah Squad Manual
+          </button>
+        </div>
+
+        <!-- Daftar Squad -->
+        <div id="squadListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: PENGELOLA POIN & KLASEMEN (MATCH 1 - MATCH 6)            -->
+      <!-- =============================================================== -->
+      <div id="tab-points" class="admin-tab-panel hidden space-y-6">
+
+        <!-- Input Skor Match 1 - 6 -->
+        <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#2b3a52]">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <span>🎯</span>
+                <span>Input Poin Pertandingan (Match 1 – 6)</span>
+              </h2>
+              <p class="text-xs text-[#aab6c8] mt-0.5">
+                Hanya menampilkan tim berstatus <strong class="text-[#4ade80]">Lunas</strong>. Pilih Match, isi Rank/Posisi & Kill, lalu tekan Simpan Skor Match.
+              </p>
+            </div>
+
+            <!-- Pilihan Match 1 sampai Match 6 -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              <button type="button" data-match="1" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#ffc857] text-[#0b1220]">Match 1</button>
+              <button type="button" data-match="2" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]">Match 2</button>
+              <button type="button" data-match="3" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]">Match 3</button>
+              <button type="button" data-match="4" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]">Match 4</button>
+              <button type="button" data-match="5" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]">Match 5</button>
+              <button type="button" data-match="6" class="match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]">Match 6</button>
+            </div>
+          </div>
+
+          <!-- Legend Sistem Poin -->
+          <div class="mt-4 p-3 rounded-xl bg-[#0c1524] border border-[#2b3a52] text-[11px] sm:text-xs text-[#aab6c8] flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-bold text-[#ffc857]">Poin Posisi:</span>
+            <span>#1 Booyah = 12</span>
+            <span>#2 = 9</span>
+            <span>#3 = 8</span>
+            <span>#4 = 7</span>
+            <span>#5 = 6</span>
+            <span>#6 = 5</span>
+            <span>#7 = 4</span>
+            <span>#8 = 3</span>
+            <span>#9 = 2</span>
+            <span>#10 = 1</span>
+            <span>#11 = 0</span>
+            <span>#12 = 0</span>
+            <span class="text-[#4ade80] font-bold">• 1 Kill = 1 Poin</span>
+          </div>
+
+          <!-- Daftar Input Rank/Posisi & Kill Tim Lunas -->
+          <div id="matchInputContainer" class="mt-4 space-y-2.5">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#2b3a52]">
+            <button id="resetCurrentMatchBtn" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-[#2d161c] hover:bg-[#3f1d26] border border-[#7f1d1d] text-[#fca5a5] text-xs font-bold transition cursor-pointer">
+              🔄 Reset Match <span id="resetMatchLabelNum">1</span>
+            </button>
+            <button id="saveMatchScoresBtn" type="button"
+              class="px-5 py-3 rounded-xl font-black text-xs sm:text-sm text-[#0b1220] shadow-lg transition hover:brightness-105 cursor-pointer"
+              style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+              💾 Simpan Skor Match <span id="saveMatchLabelNum">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Klasemen Sementara Otomatis -->
+        <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <span>📊</span>
+                <span>Klasemen Sementara</span>
+              </h2>
+              <p class="text-xs text-[#aab6c8]">Terhitung otomatis dari seluruh match tersimpan (baris peringkat 1–4 ditandai khusus).</p>
+            </div>
+            <button id="copyStandingsBtn" type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-[#1a2940] hover:bg-[#243857] border border-[#354660] text-[#ffc857] text-xs font-bold transition cursor-pointer">
+              📋 Salin Klasemen (WA)
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-[#2b3a52] text-[11px] uppercase tracking-wider text-[#aab6c8]">
+                  <th class="py-3 px-3">Rank</th>
+                  <th class="py-3 px-3">Nama Tim</th>
+                  <th class="py-3 px-3 text-center">Match</th>
+                  <th class="py-3 px-3 text-center">Total Kill</th>
+                  <th class="py-3 px-3 text-center">Poin Rank</th>
+                  <th class="py-3 px-3 text-right text-[#ffc857]">Total Poin</th>
+                </tr>
+              </thead>
+              <tbody id="standingsTableBody" class="divide-y divide-[#2b3a52]/60 text-xs sm:text-sm">
+                <!-- Diisi dinamis oleh JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: JUARA & PODIUM (SAMPAI JUARA 4 · TOTAL RP80.000)         -->
+      <!-- =============================================================== -->
+      <div id="tab-winners" class="admin-tab-panel hidden space-y-6">
+
+        <!-- 4 Kartu Podium Juara 1, Juara 2, Juara 3, Juara 4 & Terminator (Most Kills) -->
+        <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-7">
+          <div class="text-center max-w-xl mx-auto mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ffc857]">Champion Hall · Top 4</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">🏆 Podium Juara 1 – 4 Turnamen</h2>
+            <p class="text-xs text-[#aab6c8] mt-1">Otomatis ditentukan dari Total Poin tertinggi (tie-breaker: Total Booyah lalu Total Kill).</p>
+          </div>
+
+          <div id="podiumGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Penghargaan Terminator (Most Kills) -->
+          <div id="terminatorAwardCard" class="mt-5 p-4 rounded-2xl bg-[#1a2940] border border-[#ff7a30]/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- Form Edit Nominal Hadiah (Juara 1–4) & Generator Pengumuman Juara WhatsApp -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-white">💰 Pengaturan Hadiah Juara 1 – 4</h3>
+                <p class="text-xs text-[#aab6c8]">Atur nominal hadiah tiap peringkat (Default total Rp80.000).</p>
+              </div>
+              <div class="text-right bg-[#0c1524] border border-[#2b3a52] px-3 py-1.5 rounded-xl">
+                <span class="block text-[10px] text-[#aab6c8] uppercase">Total Hadiah</span>
+                <strong id="prizeBreakdownTotalDisplay" class="text-xs sm:text-sm font-black text-[#ffc857]">Rp80.000</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#ffc857] mb-1">Juara 1 (Default: Rp40.000)</label>
+                <input id="prize1Input" type="number" min="0" step="1000" placeholder="40000"
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#cbd5e1] mb-1">Juara 2 (Default: Rp20.000)</label>
+                <input id="prize2Input" type="number" min="0" step="1000" placeholder="20000"
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#fdba74] mb-1">Juara 3 (Default: Rp10.000)</label>
+                <input id="prize3Input" type="number" min="0" step="1000" placeholder="10000"
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#93c5fd] mb-1">Juara 4 (Default: Rp10.000)</label>
+                <input id="prize4Input" type="number" min="0" step="1000" placeholder="10000"
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+            </div>
+
+            <button id="savePrizesBtn" type="button"
+              class="w-full py-3 rounded-xl bg-[#1a2940] hover:bg-[#253a59] border border-[#354660] text-[#ffc857] text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              💾 Simpan Nominal Hadiah Juara 1 – 4
+            </button>
+          </div>
+
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-white">📣 Pengumuman Juara WhatsApp</h3>
+              <p class="text-xs text-[#aab6c8] mt-0.5 mb-3">Teks otomatis mencakup Juara 1 hingga Juara 4, siap ditempel ke grup WhatsApp.</p>
+              <pre id="winnerAnnouncementPreview" class="p-3.5 rounded-xl bg-[#0c1524] border border-[#2b3a52] text-xs text-[#dce4ef] whitespace-pre-wrap font-sans leading-relaxed max-h-60 overflow-y-auto"></pre>
+            </div>
+
+            <button id="copyWinnerAnnouncementBtn" type="button"
+              class="w-full py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm text-[#0b1220] shadow-lg transition hover:brightness-105 cursor-pointer"
+              style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+              📋 Salin Pengumuman Juara WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: PENGATURAN & KEAMANAN                                    -->
+      <!-- =============================================================== -->
+      <div id="tab-settings" class="admin-tab-panel hidden grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- Form Pengaturan Turnamen -->
+        <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6">
+          <h2 class="text-lg font-black text-white mb-1">⚙️ Pengaturan Turnamen</h2>
+          <p class="text-xs text-[#aab6c8] mb-4">Perubahan langsung diterapkan ke halaman pendaftaran player.</p>
+
+          <form id="tournamentSettingsForm" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-[#dce4ef] mb-1">Judul Turnamen</label>
+              <input id="setTournamentTitle" type="text" required
+                class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Status Pendaftaran</label>
+                <select id="setRegStatus"
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+                  <option value="TERBUKA">● PENDAFTARAN TERBUKA</option>
+                  <option value="DITUTUP">● PENDAFTARAN DITUTUP</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Total Hadiah</label>
+                <input id="setPrizePool" type="text" required
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Biaya Daftar</label>
+                <input id="setEntryFee" type="text" required
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Nomor WhatsApp Admin (628...)</label>
+                <input id="setAdminWa" type="tel" required
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#dce4ef] mb-1">Daftar Peraturan Turnamen (1 baris = 1 poin)</label>
+              <textarea id="setRules" rows="4" required
+                class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#ffc857]"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm text-[#0b1220] shadow-lg transition hover:brightness-105 cursor-pointer"
+              style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+              💾 Simpan Pengaturan Turnamen
+            </button>
+          </form>
+        </div>
+
+        <!-- Form Ganti Password Admin & Reset Data Turnamen -->
+        <div class="space-y-5">
+          <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-5 sm:p-6">
+            <h2 class="text-lg font-black text-white mb-1">🔐 Ganti Password Admin</h2>
+            <p class="text-xs text-[#aab6c8] mb-4">Perbarui password untuk membuka akses panel admin (minimal 6 karakter).</p>
+
+            <form id="changePasswordForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Password Baru (Minimal 6 karakter)</label>
+                <input id="newAdminPassInput" type="password" required minlength="6" maxlength="40" placeholder="Minimal 6 karakter..."
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#dce4ef] mb-1">Konfirmasi Password Baru</label>
+                <input id="confirmNewAdminPassInput" type="password" required minlength="6" maxlength="40" placeholder="Ulangi password baru..."
+                  class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+              </div>
+              <button type="submit"
+                class="w-full py-3 px-4 rounded-xl bg-[#1a2940] hover:bg-[#253a59] border border-[#354660] text-[#ffc857] text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                🔑 Simpan Password Baru
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-[#121e31] border border-[#7f1d1d]/70 rounded-2xl p-5 sm:p-6 space-y-3">
+            <h3 class="text-base font-black text-[#fca5a5]">⚠️ Reset Data Turnamen</h3>
+            <p class="text-xs text-[#aab6c8] leading-relaxed">
+              Menghapus seluruh daftar squad dan skor match untuk memulai turnamen baru (password admin dan pengaturan tetap tersimpan).
+            </p>
+            <button id="resetTournamentDataBtn" type="button"
+              class="w-full py-3 px-4 rounded-xl bg-[#2d161c] hover:bg-[#3f1d26] border border-[#7f1d1d] text-[#fca5a5] text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              🗑️ Reset Data Turnamen
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL TAMBAH / EDIT SQUAD MANUAL (KHUSUS ADMIN)                       -->
+  <!-- ===================================================================== -->
+  <div id="squadModal" class="hidden fixed inset-0 z-50 bg-[#070c16]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg bg-[#121e31] border border-[#34445d] rounded-3xl p-6 shadow-2xl relative my-auto">
+      <button id="closeSquadModalBtn" type="button"
+        class="absolute right-4 top-4 w-8 h-8 rounded-full bg-[#1a2940] hover:bg-[#263b5c] text-[#aab6c8] hover:text-white grid place-items-center text-sm font-bold cursor-pointer">
+        ✕
+      </button>
+
+      <h3 id="squadModalTitle" class="text-xl font-black text-white mb-4">Tambah Squad Manual</h3>
+
+      <form id="adminSquadForm" class="space-y-3">
+        <input type="hidden" id="editSquadId">
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Nama Tim *</label>
+          <input id="modalTeam" type="text" required maxlength="40"
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#dce4ef] mb-1">Nama Kapten *</label>
+            <input id="modalCaptain" type="text" required maxlength="40"
+              class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#dce4ef] mb-1">WhatsApp Kapten *</label>
+            <input id="modalWa" type="tel" required
+              class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Pemain 1 (Kapten) — Nickname / ID *</label>
+          <input id="modalP1" type="text" required
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Pemain 2 — Nickname / ID *</label>
+          <input id="modalP2" type="text" required
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Pemain 3 — Nickname / ID *</label>
+          <input id="modalP3" type="text" required
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Pemain 4 — Nickname / ID *</label>
+          <input id="modalP4" type="text" required
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#dce4ef] mb-1">Status Pembayaran</label>
+          <select id="modalStatus"
+            class="w-full bg-[#0c1524] text-white border border-[#354660] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#ffc857]">
+            <option value="lunas">✅ Lunas</option>
+            <option value="pending">⏳ Pending</option>
+            <option value="dq">❌ DQ</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" id="cancelSquadModalBtn"
+            class="flex-1 py-3 rounded-xl bg-[#1a2940] text-[#aab6c8] font-bold text-xs sm:text-sm cursor-pointer">
+            Batal
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 rounded-xl font-black text-xs sm:text-sm text-[#0b1220] cursor-pointer"
+            style="background: linear-gradient(90deg, #ffc857, #ff9742);">
+            Simpan Squad
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI (PENGGANTI confirm() BROWSER)                        -->
+  <!-- ===================================================================== -->
+  <div id="confirmDialogModal" class="hidden fixed inset-0 z-50 bg-[#070c16]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#121e31] border border-[#34445d] rounded-2xl p-5 shadow-2xl">
+      <h3 id="confirmDialogTitle" class="text-lg font-black text-white">Konfirmasi</h3>
+      <p id="confirmDialogMessage" class="text-xs sm:text-sm text-[#aab6c8] mt-1.5 leading-relaxed"></p>
+      <div class="flex gap-2.5 mt-5">
+        <button id="confirmDialogCancelBtn" type="button"
+          class="flex-1 py-2.5 rounded-xl bg-[#1a2940] text-[#dce4ef] font-bold text-xs cursor-pointer">
+          Batal
+        </button>
+        <button id="confirmDialogOkBtn" type="button"
+          class="flex-1 py-2.5 rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white font-black text-xs cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (PENGGANTI alert() BROWSER)                        -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA (PENYIMPANAN LOCALSTORAGE & LOGIKA TURNAMEN)          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // Kunci penyimpanan localStorage
+      const STORAGE_KEYS = {
+        SQUADS: "ff_tourney_squads_v1",
+        SCORES: "ff_tourney_scores_v1",
+        CONFIG: "ff_tourney_config_v1",
+        ADMIN_HASH: "ff_tourney_admin_hash_v1",
+        ADMIN_SESSION: "ff_tourney_admin_session_v1"
+      };
+
+      // Sistem Poin Rank/Posisi Resmi Free Fire (#1 Booyah = 12 ... #12 = 0)
+      const FF_RANK_POINTS = {
+        0: 0,
+        1: 12,
+        2: 9,
+        3: 8,
+        4: 7,
+        5: 6,
+        6: 5,
+        7: 4,
+        8: 3,
+        9: 2,
+        10: 1,
+        11: 0,
+        12: 0
+      };
+
+      // Konfigurasi Default Turnamen (Total Hadiah Rp80.000: Juara 1–4)
+      const DEFAULT_CONFIG = {
+        tournamentTitle: "FF TOURNAMENT",
+        regStatus: "TERBUKA",
+        prizePool: "Rp80.000",
+        entryFee: "Berbayar",
+        adminWa: "6285363319408",
+        prize1: 40000,
+        prize2: 20000,
+        prize3: 10000,
+        prize4: 10000,
+        rules: [
+          "Format pertandingan: Squad (4 pemain).",
+          "Biaya pendaftaran: Berbayar — konfirmasi nominal ke admin.",
+          "Total hadiah: Rp80.000.",
+          "Jadwal, room ID, password, dan peraturan akan diinformasikan oleh admin."
+        ]
+      };
+
+      // State Aplikasi
+      let squads = [];
+      let matchScores = {}; // { match_1: { squadId: { rank, kills } }, ... }
+      let config = { ...DEFAULT_CONFIG };
+      let adminPassHash = null;
+      let isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === "1";
+      let isPreviewingPlayer = false;
+      let activeMatchTab = 1;
+      let lastFormattedWaMessage = "";
+
+      // =======================================================================
+      // 1. FUNGSI HASH DETERMINISTIK & FORMAT RUPIAH
+      // =======================================================================
+      function hashPassword(plainText) {
+        const salted = "FF_ESPORTS_ADMIN_2026::" + String(plainText);
+        let h1 = 0xdeadbeef;
+        let h2 = 0x41c6ce57;
+        for (let i = 0; i < salted.length; i++) {
+          const ch = salted.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return "ffh_" + (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function parsePrizeNumber(val, fallback) {
+        if (typeof val === "number" && !Number.isNaN(val)) return val;
+        const digits = String(val || "").replace(/[^0-9]/g, "");
+        return digits ? Number(digits) : fallback;
+      }
+
+      function formatRupiah(num) {
+        const n = Math.max(0, Number(num) || 0);
+        return "Rp" + n.toLocaleString("id-ID");
+      }
+
+      // =======================================================================
+      // 2. BACA & SIMPAN DATA LOCALSTORAGE
+      // =======================================================================
+      function loadFromStorage() {
+        try {
+          const rawSquads = JSON.parse(localStorage.getItem(STORAGE_KEYS.SQUADS) || "[]");
+          squads = Array.isArray(rawSquads) ? rawSquads : [];
+
+          const rawScores = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCORES) || "{}");
+          matchScores = rawScores && typeof rawScores === "object" ? rawScores : {};
+
+          const rawConfig = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || "null");
+          if (rawConfig && typeof rawConfig === "object") {
+            config = { ...DEFAULT_CONFIG, ...rawConfig };
+            config.prize1 = parsePrizeNumber(config.prize1, 40000);
+            config.prize2 = parsePrizeNumber(config.prize2, 20000);
+            config.prize3 = parsePrizeNumber(config.prize3, 10000);
+            config.prize4 = parsePrizeNumber(config.prize4, 10000);
+          }
+
+          adminPassHash = localStorage.getItem(STORAGE_KEYS.ADMIN_HASH) || null;
+        } catch (err) {
+          console.error("Gagal memuat data dari localStorage:", err);
+        }
+      }
+
+      function saveSquads() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.SQUADS, JSON.stringify(squads));
+        } catch (err) {
+          console.error("Gagal menyimpan squads:", err);
+        }
+      }
+
+      function saveScores() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.SCORES, JSON.stringify(matchScores));
+        } catch (err) {
+          console.error("Gagal menyimpan scores:", err);
+        }
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
+        } catch (err) {
+          console.error("Gagal menyimpan config:", err);
+        }
+      }
+
+      function saveAdminHash(hashVal) {
+        adminPassHash = hashVal;
+        try {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, hashVal);
+        } catch (err) {
+          console.error("Gagal menyimpan password admin:", err);
+        }
+      }
+
+      // =======================================================================
+      // 3. UTILITAS UI (TOAST, DIALOG KONFIRMASI, CLIPBOARD, NOMOR WA)
+      // =======================================================================
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        const styles = {
+          success: "bg-[#173328] border-[#4ade80] text-[#c8f7d5]",
+          error: "bg-[#2d161c] border-[#f87171] text-[#fca5a5]",
+          info: "bg-[#1a2940] border-[#ffc857] text-[#ffc857]"
+        };
+        toast.className = `pointer-events-auto border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function openConfirmDialog(title, message, onConfirm) {
+        const modal = document.getElementById("confirmDialogModal");
+        document.getElementById("confirmDialogTitle").textContent = title;
+        document.getElementById("confirmDialogMessage").textContent = message;
+        modal.classList.remove("hidden");
+
+        const okBtn = document.getElementById("confirmDialogOkBtn");
+        const cancelBtn = document.getElementById("confirmDialogCancelBtn");
+
+        const close = () => {
+          modal.classList.add("hidden");
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+        };
+
+        cancelBtn.onclick = close;
+        okBtn.onclick = () => {
+          close();
+          onConfirm();
+        };
+      }
+
+      function copyText(text, successMsg) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg, "success");
+        } catch (err) {
+          showToast("Gagal menyalin teks ke clipboard.", "error");
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      function formatPhoneWa(phone) {
+        let cleaned = String(phone || "").replace(/[^0-9]/g, "");
+        if (cleaned.startsWith("0")) {
+          cleaned = "62" + cleaned.slice(1);
+        }
+        return cleaned;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // =======================================================================
+      // 4. 4 PEMICU GERBANG RAHASIA ADMIN
+      // =======================================================================
+      const brandTrigger = document.getElementById("secretBrandTrigger");
+      let tapCounter = 0;
+      let tapTimer = null;
+      let longPressTimer = null;
+
+      // (1) Ketuk logo '🔥 FF COMMUNITY' 5 kali dalam 5 detik
+      brandTrigger.addEventListener("click", () => {
+        tapCounter += 1;
+        clearTimeout(tapTimer);
+        if (tapCounter >= 5) {
+          tapCounter = 0;
+          openAdminGate();
+          return;
+        }
+        tapTimer = setTimeout(() => {
+          tapCounter = 0;
+        }, 5000);
+      });
+
+      // (2) Tekan & tahan (long-press) logo selama 1,5 detik
+      const startHold = () => {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          tapCounter = 0;
+          openAdminGate();
+        }, 1500);
+      };
+
+      const cancelHold = () => {
+        clearTimeout(longPressTimer);
+      };
+
+      brandTrigger.addEventListener("touchstart", startHold, { passive: true });
+      brandTrigger.addEventListener("touchend", cancelHold);
+      brandTrigger.addEventListener("touchmove", cancelHold);
+      brandTrigger.addEventListener("mousedown", startHold);
+      brandTrigger.addEventListener("mouseup", cancelHold);
+      brandTrigger.addEventListener("mouseleave", cancelHold);
+
+      // (3) URL memiliki '#admin' atau '?admin'
+      function checkUrlForAdminTrigger() {
+        const hasHashAdmin = window.location.hash.toLowerCase().includes("admin");
+        const hasQueryAdmin = new URLSearchParams(window.location.search).has("admin");
+        if ((hasHashAdmin || hasQueryAdmin) && !isAdminLoggedIn) {
+          openAdminGate();
+        }
+      }
+
+      window.addEventListener("hashchange", checkUrlForAdminTrigger);
+
+      // (4) Shortcut keyboard Alt+A atau Ctrl+Shift+A
+      document.addEventListener("keydown", (e) => {
+        const isAltA = e.altKey && !e.ctrlKey && e.key.toLowerCase() === "a";
+        const isCtrlShiftA = e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a";
+        if (isAltA || isCtrlShiftA) {
+          e.preventDefault();
+          openAdminGate();
+        }
+      });
+
+      // =======================================================================
+      // 5. LOGIKA MODAL GERBANG ADMIN (BUAT PASSWORD BARU MIN 6 KARAKTER / LOGIN)
+      // =======================================================================
+      const adminGateModal = document.getElementById("adminGateModal");
+      const createAdminPassForm = document.getElementById("createAdminPassForm");
+      const loginAdminPassForm = document.getElementById("loginAdminPassForm");
+      const gateErrorBox = document.getElementById("gateErrorBox");
+
+      function openAdminGate() {
+        if (isAdminLoggedIn) {
+          isPreviewingPlayer = false;
+          renderApp();
+          return;
+        }
+
+        gateErrorBox.classList.add("hidden");
+        createAdminPassForm.classList.add("hidden");
+        loginAdminPassForm.classList.add("hidden");
+        adminGateModal.classList.remove("hidden");
+
+        if (!adminPassHash) {
+          document.getElementById("setupNewPass").value = "";
+          document.getElementById("setupConfirmPass").value = "";
+          createAdminPassForm.classList.remove("hidden");
+          setTimeout(() => document.getElementById("setupNewPass").focus(), 50);
+        } else {
+          document.getElementById("loginPassInput").value = "";
+          loginAdminPassForm.classList.remove("hidden");
+          setTimeout(() => document.getElementById("loginPassInput").focus(), 50);
+        }
+      }
+
+      function cleanAdminParamsFromUrl() {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        url.searchParams.delete("admin");
+        history.replaceState(null, "", url.pathname + url.search);
+      }
+
+      document.querySelectorAll(".back-to-player-gate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cleanAdminParamsFromUrl();
+          adminGateModal.classList.add("hidden");
+        });
+      });
+
+      // Submit Buat Password Admin Baru (Minimal 6 karakter)
+      createAdminPassForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        gateErrorBox.classList.add("hidden");
+
+        const p1 = document.getElementById("setupNewPass").value;
+        const p2 = document.getElementById("setupConfirmPass").value;
+
+        if (p1.length < 6) {
+          gateErrorBox.textContent = "Password admin minimal 6 karakter.";
+          gateErrorBox.classList.remove("hidden");
+          return;
+        }
+        if (p1 !== p2) {
+          gateErrorBox.textContent = "Konfirmasi password tidak sama.";
+          gateErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        saveAdminHash(hashPassword(p1));
+        enterAdminDashboard();
+        showToast("Password admin baru berhasil dibuat!", "success");
+      });
+
+      // Submit Login Password Admin
+      loginAdminPassForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        gateErrorBox.classList.add("hidden");
+
+        const entered = document.getElementById("loginPassInput").value;
+        if (hashPassword(entered) === adminPassHash) {
+          enterAdminDashboard();
+          showToast("Login admin berhasil!", "success");
+        } else {
+          gateErrorBox.textContent = "❌ Password admin salah! Silakan coba lagi.";
+          gateErrorBox.classList.remove("hidden");
+        }
+      });
+
+      function enterAdminDashboard() {
+        isAdminLoggedIn = true;
+        isPreviewingPlayer = false;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, "1");
+        adminGateModal.classList.add("hidden");
+        renderApp();
+      }
+
+      // =======================================================================
+      // 6. TOMBOL HEADER ADMIN
+      // =======================================================================
+      function getCleanBaseUrl() {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        url.searchParams.delete("admin");
+        return url.toString();
+      }
+
+      document.getElementById("copyPlayerLinkBtn").addEventListener("click", () => {
+        copyText(getCleanBaseUrl(), "Link Pendaftaran Player berhasil disalin!");
+      });
+
+      document.getElementById("copyAdminLinkBtn").addEventListener("click", () => {
+        copyText(getCleanBaseUrl() + "#admin", "Link Admin (#admin) berhasil disalin!");
+      });
+
+      document.getElementById("viewPlayerPageBtn").addEventListener("click", () => {
+        isPreviewingPlayer = true;
+        renderApp();
+        showToast("Mode Player aktif. Ketuk logo 5x / tahan 1,5 dtk untuk kembali ke Admin.", "info");
+      });
+
+      document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        isPreviewingPlayer = false;
+        sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+        cleanAdminParamsFromUrl();
+        renderApp();
+        showToast("Admin Panel dikunci.", "info");
+      });
+
+      // =======================================================================
+      // 7. RENDER HALAMAN UTAMA & HALAMAN PUBLIK PLAYER
+      // =======================================================================
+      function renderApp() {
+        const playerView = document.getElementById("playerView");
+        const adminView = document.getElementById("adminDashboardView");
+
+        if (isAdminLoggedIn && !isPreviewingPlayer) {
+          playerView.classList.add("hidden");
+          adminView.classList.remove("hidden");
+          renderAdminDashboard();
+        } else {
+          adminView.classList.add("hidden");
+          playerView.classList.remove("hidden");
+          renderPlayerPublicView();
+        }
+      }
+
+      function renderPlayerPublicView() {
+        const titleRaw = config.tournamentTitle || "FF TOURNAMENT";
+        document.getElementById("publicTournamentTitle").innerHTML = escapeHtml(titleRaw).replace(/\s+/, "<br>");
+        document.getElementById("publicPrizePool").textContent = config.prizePool || "Rp80.000";
+        document.getElementById("publicEntryFee").textContent = config.entryFee || "Berbayar";
+
+        const isOpen = (config.regStatus || "TERBUKA").toUpperCase() === "TERBUKA";
+        const badge = document.getElementById("publicRegStatusBadge");
+        const statusText = document.getElementById("publicRegStatusText");
+        const regForm = document.getElementById("regForm");
+        const closedBanner = document.getElementById("closedRegBanner");
+
+        if (isOpen) {
+          badge.className = "border border-[#3a536d] rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#c8f7d5] bg-[#173328] shadow-sm flex items-center gap-1.5";
+          statusText.textContent = "● PENDAFTARAN TERBUKA";
+          regForm.classList.remove("hidden");
+          closedBanner.classList.add("hidden");
+        } else {
+          badge.className = "border border-[#7f1d1d] rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-[#fca5a5] bg-[#2d161c] shadow-sm flex items-center gap-1.5";
+          statusText.textContent = "● PENDAFTARAN DITUTUP";
+          regForm.classList.add("hidden");
+          closedBanner.classList.remove("hidden");
+        }
+
+        const rules = Array.isArray(config.rules) ? config.rules : DEFAULT_CONFIG.rules;
+        document.getElementById("publicRulesList").innerHTML = rules
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+      }
+
+      // Submit Formulir Pendaftaran Player
+      document.getElementById("regForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const team = document.getElementById("team").value.trim();
+        const captain = document.getElementById("captain").value.trim();
+        const wa = document.getElementById("wa").value.trim();
+        const p1 = document.getElementById("p1").value.trim();
+        const p2 = document.getElementById("p2").value.trim();
+        const p3 = document.getElementById("p3").value.trim();
+        const p4 = document.getElementById("p4").value.trim();
+
+        if (!team || !captain || !wa || !p1 || !p2 || !p3 || !p4) {
+          showToast("Harap lengkapi semua kolom pendaftaran wajib.", "error");
+          return;
+        }
+
+        const newSquad = {
+          id: "sq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          team,
+          captain,
+          wa,
+          players: [p1, p2, p3, p4],
+          status: "pending",
+          createdAt: Date.now()
+        };
+
+        squads.push(newSquad);
+        saveSquads();
+
+        const adminWaNumber = formatPhoneWa(config.adminWa || "6285363319408");
+        const message = [
+          `Halo Admin ${config.tournamentTitle || "FF Tournament"}! Saya ingin mendaftarkan squad.`,
+          "",
+          "Nama Tim: " + team,
+          "Nama Kapten: " + captain,
+          "WhatsApp Kapten: " + wa,
+          "",
+          "Pemain 1 (Kapten): " + p1,
+          "Pemain 2: " + p2,
+          "Pemain 3: " + p3,
+          "Pemain 4: " + p4,
+          "",
+          "Mohon info biaya pendaftaran dan langkah selanjutnya. Terima kasih!"
+        ].join("\n");
+
+        lastFormattedWaMessage = message;
+        const waUrl = `https://wa.me/${adminWaNumber}?text=${encodeURIComponent(message)}`;
+
+        document.getElementById("messagePreview").textContent = message;
+        document.getElementById("directWaLink").href = waUrl;
+        const confirmBox = document.getElementById("confirmBox");
+        confirmBox.classList.remove("hidden");
+        confirmBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        showToast("Pendaftaran berhasil disimpan! Membuka WhatsApp admin...", "success");
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+
+        e.target.reset();
+      });
+
+      document.getElementById("copyRegMsgBtn").addEventListener("click", () => {
+        if (lastFormattedWaMessage) {
+          copyText(lastFormattedWaMessage, "Pesan pendaftaran berhasil disalin!");
+        }
+      });
+
+      // =======================================================================
+      // 8. NAVIGASI TAB & RENDER DASHBOARD ADMIN
+      // =======================================================================
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+            if (b.dataset.tab === targetTab) {
+              b.className = "admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#ffc857] text-[#0b1220]";
+            } else {
+              b.className = "admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-[#121e31] text-[#aab6c8] hover:text-white border border-[#2b3a52]";
+            }
+          });
+
+          document.querySelectorAll(".admin-tab-panel").forEach((panel) => {
+            panel.classList.add("hidden");
+            panel.classList.remove("grid");
+          });
+
+          const activePanel = document.getElementById("tab-" + targetTab);
+          activePanel.classList.remove("hidden");
+          if (targetTab === "settings") {
+            activePanel.classList.add("grid");
+          }
+        });
+      });
+
+      function renderAdminDashboard() {
+        renderSquadManagerTab();
+        renderPointsAndStandingsTab();
+        renderWinnersAndPodiumTab();
+        renderSettingsAndSecurityTab();
+      }
+
+      // =======================================================================
+      // 9. TAB 1: PENGELOLA SQUAD
+      // =======================================================================
+      function renderSquadManagerTab() {
+        const total = squads.length;
+        const lunas = squads.filter((s) => (s.status || "").toLowerCase() === "lunas").length;
+        const pending = squads.filter((s) => (s.status || "pending").toLowerCase() === "pending").length;
+        const dq = squads.filter((s) => (s.status || "").toLowerCase() === "dq").length;
+
+        document.getElementById("statTotalSquads").textContent = total;
+        document.getElementById("statLunasSquads").textContent = lunas;
+        document.getElementById("statPendingSquads").textContent = pending;
+        document.getElementById("statDqSquads").textContent = dq;
+
+        const searchQuery = document.getElementById("squadSearchInput").value.trim().toLowerCase();
+        const statusFilter = document.getElementById("squadStatusFilter").value.toLowerCase();
+
+        const filtered = squads.filter((sq) => {
+          const st = (sq.status || "pending").toLowerCase();
+          const matchStatus = statusFilter === "all" || st === statusFilter;
+          const playersStr = (sq.players || []).join(" ").toLowerCase();
+          const matchSearch =
+            !searchQuery ||
+            (sq.team || "").toLowerCase().includes(searchQuery) ||
+            (sq.captain || "").toLowerCase().includes(searchQuery) ||
+            playersStr.includes(searchQuery);
+          return matchStatus && matchSearch;
+        });
+
+        const container = document.getElementById("squadListContainer");
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full bg-[#121e31] border border-[#2b3a52] rounded-2xl p-8 text-center">
+              <div class="text-3xl mb-2">📭</div>
+              <p class="text-sm font-bold text-white">Belum ada squad yang sesuai.</p>
+              <p class="text-xs text-[#aab6c8] mt-1">Pendaftaran squad baru dari halaman player atau tombol tambah manual akan tampil di sini.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((sq, index) => {
+            const st = (sq.status || "pending").toLowerCase();
+            const waClean = formatPhoneWa(sq.wa);
+            const waMsg = encodeURIComponent(
+              `Halo Kapten *${sq.captain}* dari tim *${sq.team}*!\n\n` +
+              `Konfirmasi pendaftaran *${config.tournamentTitle}*:\n` +
+              `Status Squad: *${st.toUpperCase()}*\n\n` +
+              `Silakan balas pesan ini untuk informasi pembayaran / pembagian Room ID & Password. Terima kasih!`
+            );
+
+            const rosterHtml = (sq.players || [])
+              .map(
+                (pl, i) => `
+                <div class="flex items-center justify-between text-xs bg-[#0c1524] px-2.5 py-1.5 rounded-lg border border-[#2b3a52]/70">
+                  <span class="text-[#8291a7] font-semibold">P${i + 1}${i === 0 ? " (Kapten)" : ""}</span>
+                  <span class="text-[#f6f7fb] font-bold truncate max-w-[190px]">${escapeHtml(pl)}</span>
+                </div>`
+              )
+              .join("");
+
+            const btnStatusClass = (targetSt, activeCls) =>
+              st === targetSt
+                ? `${activeCls} font-black`
+                : "bg-[#0c1524] text-[#8291a7] border-[#2b3a52] hover:text-white font-semibold";
+
+            return `
+              <div class="bg-[#121e31] border border-[#2b3a52] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-extrabold text-[#ffc857]">TIM #${index + 1}</span>
+                      <h3 class="text-base sm:text-lg font-black text-white leading-tight">${escapeHtml(sq.team)}</h3>
+                      <p class="text-xs text-[#aab6c8] mt-0.5">
+                        Kapten: <strong class="text-white">${escapeHtml(sq.captain)}</strong> · ${escapeHtml(sq.wa)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Tombol Ubah Status Cepat (Pending, Lunas, DQ) -->
+                  <div class="grid grid-cols-3 gap-1.5 mt-3">
+                    <button type="button" data-id="${sq.id}" data-status="pending"
+                      class="quick-status-btn py-1.5 px-2 rounded-lg border text-[11px] transition cursor-pointer ${btnStatusClass("pending", "bg-[#332712] text-[#ffc857] border-[#ffc857]")}">
+                      ⏳ Pending
+                    </button>
+                    <button type="button" data-id="${sq.id}" data-status="lunas"
+                      class="quick-status-btn py-1.5 px-2 rounded-lg border text-[11px] transition cursor-pointer ${btnStatusClass("lunas", "bg-[#173328] text-[#4ade80] border-[#4ade80]")}">
+                      ✅ Lunas
+                    </button>
+                    <button type="button" data-id="${sq.id}" data-status="dq"
+                      class="quick-status-btn py-1.5 px-2 rounded-lg border text-[11px] transition cursor-pointer ${btnStatusClass("dq", "bg-[#2d161c] text-[#fca5a5] border-[#f87171]")}">
+                      ❌ DQ
+                    </button>
+                  </div>
+
+                  <!-- Roster 4 Pemain -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-3">
+                    ${rosterHtml}
+                  </div>
+                </div>
+
+                <!-- Aksi: WA Kapten, Edit, Hapus -->
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#2b3a52]">
+                  <a href="https://wa.me/${waClean}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 py-2 px-3 rounded-xl bg-[#173328] hover:bg-[#1e4234] border border-[#3a536d] text-[#c8f7d5] text-xs font-bold text-center transition">
+                    💬 WA Kapten
+                  </a>
+                  <button type="button" data-id="${sq.id}"
+                    class="edit-squad-btn py-2 px-3 rounded-xl bg-[#1a2940] hover:bg-[#243857] border border-[#354660] text-[#ffc857] text-xs font-bold transition cursor-pointer">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" data-id="${sq.id}" data-team="${escapeHtml(sq.team)}"
+                    class="delete-squad-btn py-2 px-3 rounded-xl bg-[#2d161c] hover:bg-[#3f1d26] border border-[#7f1d1d] text-[#fca5a5] text-xs font-bold transition cursor-pointer">
+                    🗑️ Hapus
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".quick-status-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const newStatus = btn.dataset.status;
+            const target = squads.find((s) => s.id === id);
+            if (target) {
+              target.status = newStatus;
+              saveSquads();
+              renderAdminDashboard();
+              showToast(`Status "${target.team}" diubah menjadi ${newStatus.toUpperCase()}.`, "success");
+            }
+          });
+        });
+
+        document.querySelectorAll(".edit-squad-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sq = squads.find((s) => s.id === btn.dataset.id);
+            if (sq) openSquadModal(sq);
+          });
+        });
+
+        document.querySelectorAll(".delete-squad-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const teamName = btn.dataset.team;
+            openConfirmDialog(
+              "Hapus Squad",
+              `Yakin ingin menghapus tim "${teamName}" dari daftar turnamen?`,
+              () => {
+                squads = squads.filter((s) => s.id !== id);
+                saveSquads();
+                renderAdminDashboard();
+                showToast(`Tim "${teamName}" berhasil dihapus.`, "info");
+              }
+            );
+          });
+        });
+      }
+
+      document.getElementById("squadSearchInput").addEventListener("input", renderSquadManagerTab);
+      document.getElementById("squadStatusFilter").addEventListener("change", renderSquadManagerTab);
+
+      // Modal Tambah / Edit Squad Manual
+      const squadModal = document.getElementById("squadModal");
+
+      function openSquadModal(sq = null) {
+        document.getElementById("squadModalTitle").textContent = sq ? "Edit Data Squad" : "Tambah Squad Manual";
+        document.getElementById("editSquadId").value = sq ? sq.id : "";
+        document.getElementById("modalTeam").value = sq ? sq.team : "";
+        document.getElementById("modalCaptain").value = sq ? sq.captain : "";
+        document.getElementById("modalWa").value = sq ? sq.wa : "";
+        document.getElementById("modalP1").value = sq?.players?.[0] || "";
+        document.getElementById("modalP2").value = sq?.players?.[1] || "";
+        document.getElementById("modalP3").value = sq?.players?.[2] || "";
+        document.getElementById("modalP4").value = sq?.players?.[3] || "";
+        document.getElementById("modalStatus").value = sq ? (sq.status || "lunas").toLowerCase() : "lunas";
+        squadModal.classList.remove("hidden");
+      }
+
+      document.getElementById("openAddSquadModalBtn").addEventListener("click", () => openSquadModal(null));
+      document.getElementById("closeSquadModalBtn").addEventListener("click", () => squadModal.classList.add("hidden"));
+      document.getElementById("cancelSquadModalBtn").addEventListener("click", () => squadModal.classList.add("hidden"));
+
+      document.getElementById("adminSquadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("editSquadId").value;
+        const dataObj = {
+          team: document.getElementById("modalTeam").value.trim(),
+          captain: document.getElementById("modalCaptain").value.trim(),
+          wa: document.getElementById("modalWa").value.trim(),
+          players: [
+            document.getElementById("modalP1").value.trim(),
+            document.getElementById("modalP2").value.trim(),
+            document.getElementById("modalP3").value.trim(),
+            document.getElementById("modalP4").value.trim()
+          ],
+          status: document.getElementById("modalStatus").value
+        };
+
+        if (editId) {
+          const idx = squads.findIndex((s) => s.id === editId);
+          if (idx !== -1) {
+            squads[idx] = { ...squads[idx], ...dataObj };
+            showToast("Data squad berhasil diperbarui!", "success");
+          }
+        } else {
+          squads.push({
+            id: "sq_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            ...dataObj,
+            createdAt: Date.now()
+          });
+          showToast("Squad baru berhasil ditambahkan!", "success");
+        }
+
+        saveSquads();
+        squadModal.classList.add("hidden");
+        renderAdminDashboard();
+      });
+
+      // =======================================================================
+      // 10. TAB 2: PENGELOLA POIN & KLASEMEN (MATCH 1 - MATCH 6)
+      // =======================================================================
+      function calculateStandings() {
+        const lunasSquads = squads.filter((sq) => (sq.status || "").toLowerCase() === "lunas");
+
+        const list = lunasSquads.map((sq) => {
+          let matchesPlayed = 0;
+          let booyahCount = 0;
+          let totalKills = 0;
+          let rankPoints = 0;
+
+          for (let m = 1; m <= 6; m++) {
+            const mData = matchScores["match_" + m] || {};
+            const entry = mData[sq.id];
+            if (entry && (Number(entry.rank) > 0 || Number(entry.kills) > 0)) {
+              matchesPlayed += 1;
+              const rank = Number(entry.rank) || 0;
+              const kills = Number(entry.kills) || 0;
+              if (rank === 1) booyahCount += 1;
+              totalKills += kills;
+              rankPoints += FF_RANK_POINTS[rank] || 0;
+            }
+          }
+
+          return {
+            ...sq,
+            matchesPlayed,
+            booyahCount,
+            totalKills,
+            rankPoints,
+            totalPoints: rankPoints + totalKills
+          };
+        });
+
+        // Urutan juara: Total Poin tertinggi -> tie-breaker Total Booyah -> Total Kill
+        list.sort((a, b) => {
+          if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+          if (b.booyahCount !== a.booyahCount) return b.booyahCount - a.booyahCount;
+          return b.totalKills - a.totalKills;
+        });
+
+        return list;
+      }
+
+      document.querySelectorAll(".match-pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMatchTab = Number(btn.dataset.match) || 1;
+          document.querySelectorAll(".match-pill-btn").forEach((b) => {
+            if (Number(b.dataset.match) === activeMatchTab) {
+              b.className = "match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#ffc857] text-[#0b1220]";
+            } else {
+              b.className = "match-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer bg-[#0c1524] text-[#aab6c8] border border-[#354660]";
+            }
+          });
+          document.getElementById("resetMatchLabelNum").textContent = activeMatchTab;
+          document.getElementById("saveMatchLabelNum").textContent = activeMatchTab;
+          renderPointsAndStandingsTab();
+        });
+      });
+
+      function renderPointsAndStandingsTab() {
+        const lunasSquads = squads.filter((sq) => (sq.status || "").toLowerCase() === "lunas");
+        const inputContainer = document.getElementById("matchInputContainer");
+        const currentMatch = matchScores["match_" + activeMatchTab] || {};
+
+        if (lunasSquads.length === 0) {
+          inputContainer.innerHTML = `
+            <div class="p-6 text-center bg-[#0c1524] border border-[#2b3a52] rounded-xl text-xs sm:text-sm text-[#aab6c8]">
+              Belum ada tim berstatus <strong class="text-[#4ade80]">Lunas</strong>. Ubah status tim menjadi <strong>Lunas</strong> terlebih dahulu di tab <strong>Pengelola Squad</strong>.
+            </div>
+          `;
+        } else {
+          inputContainer.innerHTML = lunasSquads
+            .map((sq) => {
+              const entry = currentMatch[sq.id] || { rank: 0, kills: 0 };
+              const rankOptions = [
+                `<option value="0" ${Number(entry.rank) === 0 ? "selected" : ""}>Tidak Main (0 poin)</option>`,
+                ...Array.from({ length: 12 }, (_, idx) => {
+                  const r = idx + 1;
+                  const pts = FF_RANK_POINTS[r];
+                  const label = r === 1 ? `#1 Booyah (${pts} poin)` : `#${r} (${pts} poin)`;
+                  return `<option value="${r}" ${Number(entry.rank) === r ? "selected" : ""}>${label}</option>`;
+                })
+              ].join("");
+
+              return `
+                <div class="bg-[#0c1524] border border-[#2b3a52] rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-white text-sm truncate">${escapeHtml(sq.team)}</div>
+                    <div class="text-[11px] text-[#8291a7]">Kapten: ${escapeHtml(sq.captain)}</div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex-1 sm:flex-none">
+                      <label class="block text-[10px] font-bold text-[#aab6c8] uppercase mb-1">Rank / Posisi</label>
+                      <select data-squad-id="${sq.id}" class="score-rank-select w-full sm:w-44 bg-[#121e31] text-white border border-[#354660] rounded-lg px-2.5 py-2 text-xs font-bold outline-none focus:border-[#ffc857]">
+                        ${rankOptions}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-[10px] font-bold text-[#aab6c8] uppercase mb-1">Kill (1 pt)</label>
+                      <div class="flex items-center bg-[#121e31] border border-[#354660] rounded-lg overflow-hidden">
+                        <button type="button" data-squad-id="${sq.id}" class="kill-minus-btn w-9 h-8 bg-[#1a2940] hover:bg-[#253a59] text-white font-black text-sm cursor-pointer">−</button>
+                        <input type="number" min="0" max="99" value="${Number(entry.kills) || 0}" data-squad-id="${sq.id}"
+                          class="score-kills-input w-12 h-8 bg-transparent text-white text-center font-black text-xs outline-none">
+                        <button type="button" data-squad-id="${sq.id}" class="kill-plus-btn w-9 h-8 bg-[#1a2940] hover:bg-[#253a59] text-[#ffc857] font-black text-sm cursor-pointer">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          document.querySelectorAll(".kill-minus-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const inp = document.querySelector(`.score-kills-input[data-squad-id="${btn.dataset.squadId}"]`);
+              if (inp) inp.value = Math.max(0, (Number(inp.value) || 0) - 1);
+            });
+          });
+
+          document.querySelectorAll(".kill-plus-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const inp = document.querySelector(`.score-kills-input[data-squad-id="${btn.dataset.squadId}"]`);
+              if (inp) inp.value = Math.min(99, (Number(inp.value) || 0) + 1);
+            });
+          });
+        }
+
+        // Render Tabel Klasemen Sementara (Rank, Nama Tim, Match, Total Kill, Poin Rank, Total Poin)
+        const standings = calculateStandings();
+        const tbody = document.getElementById("standingsTableBody");
+
+        if (standings.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-6 text-center text-xs text-[#aab6c8]">
+                Belum ada data klasemen. Pastikan ada tim berstatus Lunas dan klik Simpan Skor Match.
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.innerHTML = standings
+            .map((sq, idx) => {
+              const pos = idx + 1;
+              let badge = `<span class="font-extrabold text-[#aab6c8]">#${pos}</span>`;
+              let rowHighlight = "hover:bg-[#1a2940]/50 transition";
+
+              if (pos === 1) {
+                badge = `<span class="px-2 py-0.5 rounded-md bg-[#ffc857] text-[#0b1220] font-black text-xs">🥇 #1</span>`;
+                rowHighlight = "bg-[#ffc857]/10 hover:bg-[#ffc857]/15 transition";
+              } else if (pos === 2) {
+                badge = `<span class="px-2 py-0.5 rounded-md bg-[#cbd5e1] text-[#0b1220] font-black text-xs">🥈 #2</span>`;
+                rowHighlight = "bg-[#cbd5e1]/10 hover:bg-[#cbd5e1]/15 transition";
+              } else if (pos === 3) {
+                badge = `<span class="px-2 py-0.5 rounded-md bg-[#fdba74] text-[#0b1220] font-black text-xs">🥉 #3</span>`;
+                rowHighlight = "bg-[#fdba74]/10 hover:bg-[#fdba74]/15 transition";
+              } else if (pos === 4) {
+                badge = `<span class="px-2 py-0.5 rounded-md bg-[#60a5fa] text-[#0b1220] font-black text-xs">🏅 #4</span>`;
+                rowHighlight = "bg-[#60a5fa]/10 hover:bg-[#60a5fa]/15 transition";
+              }
+
+              return `
+                <tr class="${rowHighlight}">
+                  <td class="py-3 px-3">${badge}</td>
+                  <td class="py-3 px-3 font-extrabold text-white">
+                    ${escapeHtml(sq.team)}
+                    ${sq.booyahCount > 0 ? `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#173328] text-[#4ade80]">${sq.booyahCount}x Booyah</span>` : ""}
+                  </td>
+                  <td class="py-3 px-3 text-center text-[#aab6c8]">${sq.matchesPlayed}</td>
+                  <td class="py-3 px-3 text-center text-[#dce4ef]">${sq.totalKills}</td>
+                  <td class="py-3 px-3 text-center font-semibold text-[#aab6c8]">${sq.rankPoints}</td>
+                  <td class="py-3 px-3 text-right font-black text-[#ffc857] text-sm sm:text-base">${sq.totalPoints}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      document.getElementById("saveMatchScoresBtn").addEventListener("click", () => {
+        const entries = {};
+        document.querySelectorAll(".score-rank-select").forEach((sel) => {
+          entries[sel.dataset.squadId] = { rank: Number(sel.value) || 0, kills: 0 };
+        });
+        document.querySelectorAll(".score-kills-input").forEach((inp) => {
+          const id = inp.dataset.squadId;
+          if (entries[id]) {
+            entries[id].kills = Math.max(0, Number(inp.value) || 0);
+          }
+        });
+
+        matchScores["match_" + activeMatchTab] = entries;
+        saveScores();
+        renderAdminDashboard();
+        showToast(`Skor Match ${activeMatchTab} berhasil disimpan!`, "success");
+      });
+
+      document.getElementById("resetCurrentMatchBtn").addEventListener("click", () => {
+        openConfirmDialog(
+          `Reset Skor Match ${activeMatchTab}`,
+          `Semua input Rank dan Kill pada Match ${activeMatchTab} akan dikosongkan. Lanjutkan?`,
+          () => {
+            matchScores["match_" + activeMatchTab] = {};
+            saveScores();
+            renderAdminDashboard();
+            showToast(`Skor Match ${activeMatchTab} telah direset.`, "info");
+          }
+        );
+      });
+
+      document.getElementById("copyStandingsBtn").addEventListener("click", () => {
+        const standings = calculateStandings();
+        if (standings.length === 0) {
+          showToast("Belum ada data klasemen untuk disalin.", "error");
+          return;
+        }
+        const text = [
+          `📊 *KLASEMEN SEMENTARA — ${config.tournamentTitle}*`,
+          "━━━━━━━━━━━━━━━━━━━━",
+          ...standings.map(
+            (sq, i) =>
+              `#${i + 1} *${sq.team}* — *${sq.totalPoints} Poin* (Rank: ${sq.rankPoints} | Kill: ${sq.totalKills})`
+          ),
+          "━━━━━━━━━━━━━━━━━━━━"
+        ].join("\n");
+        copyText(text, "Klasemen sementara disalin ke clipboard!");
+      });
+
+      // =======================================================================
+      // 11. TAB 3: JUARA & PODIUM (SAMPAI JUARA 4 · TOTAL RP80.000)
+      // =======================================================================
+      function renderWinnersAndPodiumTab() {
+        const standings = calculateStandings();
+        const first = standings[0] || null;
+        const second = standings[1] || null;
+        const third = standings[2] || null;
+        const fourth = standings[3] || null;
+
+        const p1Val = parsePrizeNumber(config.prize1, 40000);
+        const p2Val = parsePrizeNumber(config.prize2, 20000);
+        const p3Val = parsePrizeNumber(config.prize3, 10000);
+        const p4Val = parsePrizeNumber(config.prize4, 10000);
+
+        document.getElementById("prize1Input").value = p1Val;
+        document.getElementById("prize2Input").value = p2Val;
+        document.getElementById("prize3Input").value = p3Val;
+        document.getElementById("prize4Input").value = p4Val;
+        document.getElementById("prizeBreakdownTotalDisplay").textContent = formatRupiah(p1Val + p2Val + p3Val + p4Val);
+
+        const podiumCards = [
+          {
+            title: "JUARA 1 · CHAMPION",
+            icon: "👑",
+            team: first,
+            prize: formatRupiah(p1Val),
+            boxClass: "bg-gradient-to-b from-[#2b2416] to-[#1a2940] border-[#ffc857] shadow-[0_0_25px_rgba(255,200,87,0.16)]",
+            titleColor: "text-[#ffc857]"
+          },
+          {
+            title: "JUARA 2",
+            icon: "🥈",
+            team: second,
+            prize: formatRupiah(p2Val),
+            boxClass: "bg-[#1a2940] border-[#94a3b8]/60",
+            titleColor: "text-[#cbd5e1]"
+          },
+          {
+            title: "JUARA 3",
+            icon: "🥉",
+            team: third,
+            prize: formatRupiah(p3Val),
+            boxClass: "bg-[#1a2940] border-[#d97706]/50",
+            titleColor: "text-[#fdba74]"
+          },
+          {
+            title: "JUARA 4",
+            icon: "🏅",
+            team: fourth,
+            prize: formatRupiah(p4Val),
+            boxClass: "bg-[#1a2940] border-[#60a5fa]/50",
+            titleColor: "text-[#93c5fd]"
+          }
+        ];
+
+        document.getElementById("podiumGridContainer").innerHTML = podiumCards
+          .map(
+            (p) => `
+            <div class="border rounded-2xl p-4 sm:p-5 text-center flex flex-col justify-between ${p.boxClass}">
+              <div>
+                <div class="text-3xl mb-1">${p.icon}</div>
+                <div class="text-[11px] font-black tracking-widest uppercase ${p.titleColor}">${p.title}</div>
+                <h3 class="text-base sm:text-lg font-black text-white mt-2 truncate">
+                  ${p.team ? escapeHtml(p.team.team) : "Belum Ada Tim"}
+                </h3>
+                <p class="text-[11px] text-[#aab6c8] mt-1">
+                  ${p.team ? `${p.team.totalPoints} Poin · ${p.team.booyahCount} Booyah · ${p.team.totalKills} Kill` : "Menunggu hasil match"}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#2b3a52]">
+                <span class="text-[10px] uppercase text-[#8291a7] block">Hadiah</span>
+                <strong class="text-sm sm:text-base font-black text-[#ffc857]">${escapeHtml(p.prize)}</strong>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        // Terminator (Most Kills)
+        let terminator = null;
+        standings.forEach((sq) => {
+          if (!terminator || sq.totalKills > terminator.totalKills) {
+            terminator = sq;
+          }
+        });
+
+        const termBox = document.getElementById("terminatorAwardCard");
+        if (terminator && terminator.totalKills > 0) {
+          termBox.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#ff7a30]/20 border border-[#ff7a30] text-xl grid place-items-center">💀</div>
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#ff7a30]">Terminator (Most Kills)</span>
+                <h4 class="text-base font-black text-white">${escapeHtml(terminator.team)}</h4>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xl font-black text-[#ffc857]">${terminator.totalKills} Kills</span>
+              <span class="block text-[11px] text-[#aab6c8]">Kapten: ${escapeHtml(terminator.captain)}</span>
+            </div>
+          `;
+        } else {
+          termBox.innerHTML = `
+            <div class="text-xs text-[#aab6c8]">
+              💀 <strong class="text-white">Terminator (Most Kills):</strong> Belum ada data kill yang tercatat.
+            </div>
+          `;
+        }
+
+        // Generator Pengumuman Juara WhatsApp (Mencakup Juara 1 - Juara 4)
+        const announcement = [
+          `🏆 *PENGUMUMAN JUARA — ${config.tournamentTitle}* 🏆`,
+          "Selamat kepada para pemenang yang telah bertanding dengan sportif!",
+          "",
+          `🥇 *JUARA 1:* ${first ? first.team : "-"} (${first ? first.totalPoints + " Poin" : "0 Poin"}) — Hadiah: *${formatRupiah(p1Val)}*`,
+          `🥈 *JUARA 2:* ${second ? second.team : "-"} (${second ? second.totalPoints + " Poin" : "0 Poin"}) — Hadiah: *${formatRupiah(p2Val)}*`,
+          `🥉 *JUARA 3:* ${third ? third.team : "-"} (${third ? third.totalPoints + " Poin" : "0 Poin"}) — Hadiah: *${formatRupiah(p3Val)}*`,
+          `🏅 *JUARA 4:* ${fourth ? fourth.team : "-"} (${fourth ? fourth.totalPoints + " Poin" : "0 Poin"}) — Hadiah: *${formatRupiah(p4Val)}*`,
+          "",
+          `💀 *TERMINATOR (MOST KILLS):* ${terminator && terminator.totalKills > 0 ? `${terminator.team} (${terminator.totalKills} Kills)` : "-"}`,
+          "",
+          "📊 *KLASEMEN AKHIR:*",
+          ...(standings.length > 0
+            ? standings.map(
+                (sq, idx) => `#${idx + 1} ${sq.team} — ${sq.totalPoints} Poin (Rank: ${sq.rankPoints}, Kill: ${sq.totalKills})`
+              )
+            : ["Belum ada data klasemen."]),
+          "",
+          "Terima kasih kepada seluruh squad yang telah berpartisipasi! 🔥"
+        ];
+
+        document.getElementById("winnerAnnouncementPreview").textContent = announcement.join("\n");
+      }
+
+      document.getElementById("savePrizesBtn").addEventListener("click", () => {
+        const p1 = Math.max(0, Number(document.getElementById("prize1Input").value) || 0);
+        const p2 = Math.max(0, Number(document.getElementById("prize2Input").value) || 0);
+        const p3 = Math.max(0, Number(document.getElementById("prize3Input").value) || 0);
+        const p4 = Math.max(0, Number(document.getElementById("prize4Input").value) || 0);
+
+        config.prize1 = p1;
+        config.prize2 = p2;
+        config.prize3 = p3;
+        config.prize4 = p4;
+        config.prizePool = formatRupiah(p1 + p2 + p3 + p4);
+
+        saveConfig();
+        renderAdminDashboard();
+        showToast("Nominal hadiah Juara 1–4 berhasil disimpan!", "success");
+      });
+
+      document.getElementById("copyWinnerAnnouncementBtn").addEventListener("click", () => {
+        const text = document.getElementById("winnerAnnouncementPreview").textContent;
+        copyText(text, "Pengumuman juara WhatsApp berhasil disalin!");
+      });
+
+      // =======================================================================
+      // 12. TAB 4: PENGATURAN & KEAMANAN
+      // =======================================================================
+      function renderSettingsAndSecurityTab() {
+        document.getElementById("setTournamentTitle").value = config.tournamentTitle || "FF TOURNAMENT";
+        document.getElementById("setRegStatus").value = (config.regStatus || "TERBUKA").toUpperCase();
+        document.getElementById("setPrizePool").value = config.prizePool || "Rp80.000";
+        document.getElementById("setEntryFee").value = config.entryFee || "Berbayar";
+        document.getElementById("setAdminWa").value = config.adminWa || "6285363319408";
+        document.getElementById("setRules").value = (config.rules || DEFAULT_CONFIG.rules).join("\n");
+      }
+
+      document.getElementById("tournamentSettingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        config.tournamentTitle = document.getElementById("setTournamentTitle").value.trim() || "FF TOURNAMENT";
+        config.regStatus = document.getElementById("setRegStatus").value;
+        config.prizePool = document.getElementById("setPrizePool").value.trim() || "Rp80.000";
+        config.entryFee = document.getElementById("setEntryFee").value.trim() || "Berbayar";
+        config.adminWa = formatPhoneWa(document.getElementById("setAdminWa").value.trim()) || "6285363319408";
+        config.rules = document
+          .getElementById("setRules")
+          .value.split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+
+        saveConfig();
+        renderApp();
+        showToast("Pengaturan turnamen berhasil disimpan!", "success");
+      });
+
+      document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newPass = document.getElementById("newAdminPassInput").value;
+        const confirmPass = document.getElementById("confirmNewAdminPassInput").value;
+
+        if (newPass.length < 6) {
+          showToast("Password baru minimal 6 karakter.", "error");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showToast("Konfirmasi password baru tidak sama.", "error");
+          return;
+        }
+
+        saveAdminHash(hashPassword(newPass));
+        document.getElementById("newAdminPassInput").value = "";
+        document.getElementById("confirmNewAdminPassInput").value = "";
+        showToast("Password admin berhasil diperbarui!", "success");
+      });
+
+      document.getElementById("resetTournamentDataBtn").addEventListener("click", () => {
+        openConfirmDialog(
+          "Reset Data Turnamen",
+          "Semua data pendaftaran squad dan poin match akan dihapus permanen. Pengaturan & password admin tetap aman. Lanjutkan?",
+          () => {
+            squads = [];
+            matchScores = {};
+            saveSquads();
+            saveScores();
+            renderAdminDashboard();
+            showToast("Seluruh data squad dan skor match berhasil direset.", "info");
+          }
+        );
+      });
+
+      // =======================================================================
+      // 13. INISIALISASI SAAT HALAMAN DIMUAT
+      // =======================================================================
+      loadFromStorage();
+      checkUrlForAdminTrigger();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
